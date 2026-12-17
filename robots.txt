@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /danke.html
+Disallow: /fehler.html
+
+Sitemap: https://schaltklug.de/sitemap.xml

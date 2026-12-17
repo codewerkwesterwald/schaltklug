@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPS-Programmierung &amp; Retrofit im Westerwald | Schaltklug</title>
+<meta name="description" content="Schaltklug: SPS-Security-Check, Retrofit, TIA-Portal-Programmierung und KI für Maschinenbauer im Westerwald, in Montabaur, Limburg, Koblenz und Umgebung.">
+<link rel="canonical" href="https://schaltklug.de/">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="DE-RP">
+<meta name="geo.placename" content="Montabaur">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Schaltklug">
+<meta property="og:title" content="Schaltklug – SPS, Retrofit und KI für Maschinenautomation">
+<meta property="og:description" content="SPS-Security-Check, Retrofit und TIA-Portal-Programmierung für Maschinenbauer im Westerwald, in Limburg, Montabaur und Koblenz.">
+<meta property="og:url" content="https://schaltklug.de/">
+<meta property="og:image" content="https://schaltklug.de/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f6c500">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://schaltklug.de/#firma",
+      "name": "Schaltklug",
+      "description": "SPS-Security-Check, Retrofit, SPS- und HMI-Programmierung im TIA Portal sowie KI für Maschinenautomation.",
+      "url": "https://schaltklug.de/",
+      "logo": "https://schaltklug.de/img/logo-512.png",
+      "image": "https://schaltklug.de/img/og-image.png",
+      "email": "codewerk.westerwald@gmail.com",
+      "founder": {"@type": "Person", "name": "Ilyas Rami"},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Gehweg 5c",
+        "postalCode": "56410",
+        "addressLocality": "Montabaur",
+        "addressRegion": "Rheinland-Pfalz",
+        "addressCountry": "DE"
+      },
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Westerwald"},
+        {"@type": "City", "name": "Montabaur"},
+        {"@type": "City", "name": "Limburg an der Lahn"},
+        {"@type": "City", "name": "Koblenz"},
+        {"@type": "City", "name": "Westerburg"},
+        {"@type": "City", "name": "Hachenburg"},
+        {"@type": "City", "name": "Diez"},
+        {"@type": "City", "name": "Neuwied"},
+        {"@type": "City", "name": "Bad Marienberg"},
+        {"@type": "City", "name": "Ransbach-Baumbach"},
+        {"@type": "City", "name": "Höhr-Grenzhausen"},
+        {"@type": "City", "name": "Altenkirchen"}
+      ],
+      "knowsLanguage": ["de", "en", "ar"],
+      "knowsAbout": ["SPS-Programmierung", "TIA Portal", "Siemens S7-1500", "Retrofit", "WinCC", "Industrial Security", "IEC 62443", "EU-Maschinenverordnung", "Cyber Resilience Act", "Produktionsdaten", "Künstliche Intelligenz"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Leistungen",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "SPS-Security-Check", "description": "Prüfung von Steuerung, HMI und Fernwartung einer Maschine mit Bericht und Maßnahmenliste."}, "priceSpecification": {"@type": "PriceSpecification", "price": "2900", "priceCurrency": "EUR"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "TIA-KI-Assistent", "description": "KI-Assistent für TIA-Portal-Projekte: Bausteine dokumentieren, SCL-Code vorschlagen, Projekte durchsuchen."}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "4900", "priceCurrency": "EUR"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produktionsdaten und KI", "description": "Sechswöchiger Pilot: Daten aus der Steuerung auslesen, Stillstände und Ausschuss sichtbar machen."}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "7900", "priceCurrency": "EUR"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Maschinenautomation und Retrofit", "description": "SPS- und HMI-Programmierung im TIA Portal, Umstieg von S7-300 auf S7-1500, Inbetriebnahme und Dokumentation."}}
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://schaltklug.de/#website",
+      "url": "https://schaltklug.de/",
+      "name": "Schaltklug",
+      "inLanguage": "de-DE",
+      "publisher": {"@id": "https://schaltklug.de/#firma"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Ersetzt der Check die CE-Bewertung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Check ist eine technische Prüfung. Er ersetzt weder die Konformitätsbewertung noch eine Rechtsberatung, liefert dafür aber technische Grundlagen."}},
+        {"@type": "Question", "name": "Verlassen unsere Programme das Haus?", "acceptedAnswer": {"@type": "Answer", "text": "Nur mit Ihrer schriftlichen Freigabe. Vor dem Start legen wir mit Ihnen fest, welche Daten verarbeitet werden und wo."}},
+        {"@type": "Question", "name": "Schreibt die KI direkt in unsere Steuerung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Vorschläge landen im Projekt und werden von Ihrem Team geprüft, getestet und freigegeben. Safety-Programme sind ausgenommen."}},
+        {"@type": "Question", "name": "Kommen Sie auch zu uns in den Betrieb?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Im Westerwald, in Limburg, Montabaur, Koblenz und Umgebung prüfen und programmieren wir vor Ort. Vieles geht auch remote."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="yellow">
+<header class="wrap top">
+<a class="brand" href="/" aria-label="Schaltklug Startseite"><img src="/img/logo.svg" alt="" width="64" height="64"><span><span class="brand-name">SCHALTKLUG</span><span class="brand-sub">KI für Maschinenautomation</span></span></a>
+<nav class="nav" aria-label="Hauptnavigation">
+<a href="#leistungen">Leistungen</a>
+<a href="#ablauf">Ablauf</a>
+<a href="#region">Einsatzgebiet</a>
+<a href="#fragen">Fragen</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+</header>
+</div>
+
+<main id="inhalt">
+<div class="yellow">
+<section class="wrap hero">
+<div class="hero-text">
+<h1>SPS-Security, KI und Produktions­daten für den Maschinenbau</h1>
+<p class="lead">Wir unterstützen Maschinenbauer und Fertiger mit Siemens-Steuerungen. Unser Team bringt 11 Jahre Praxis in der Maschinenautomatisierung mit und arbeitet in festen Paketen mit klarem Ergebnis.</p>
+<p class="region-line">Aus dem Westerwald für Betriebe in Montabaur, Limburg, Koblenz und Umgebung.</p>
+<div class="actions">
+<a class="btn" href="#kontakt">Erstgespräch anfragen</a>
+<a class="link-strong" href="#leistungen">Leistungen und Preise</a>
+</div>
+</div>
+<svg viewBox="0 0 620 450" role="img" aria-label="Steuerung auf einer Hutschiene mit drei Modulen: Security-Check, TIA-KI-Assistent und Produktionsdaten" style="width:100%;height:auto">
+<defs>
+<linearGradient id="rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4f1"/><stop offset="0.45" stop-color="#b9bcb5"/><stop offset="1" stop-color="#8b8f87"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3d39"/><stop offset="0.12" stop-color="#2b2e2a"/><stop offset="1" stop-color="#1c1e1b"/></linearGradient>
+<linearGradient id="cpu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbfbf9"/><stop offset="1" stop-color="#d5d8d1"/></linearGradient>
+</defs>
+<path d="M214 360V450M236 360V450M258 360V450M340 360V450M362 360V450M384 360V450M466 360V450M488 360V450M510 360V450" stroke="#161715" stroke-width="7" fill="none"/>
+<rect x="0" y="176" width="620" height="54" fill="url(#rail)"/>
+<path d="M0 188H620M0 218H620" stroke="#73776f" stroke-width="2"/>
+<path d="M34 376H590L606 392H50Z" fill="#c99f00"/>
+<rect x="22" y="40" width="146" height="336" rx="5" fill="url(#cpu)"/>
+<rect x="22" y="40" width="146" height="336" rx="5" fill="none" stroke="#8b8f87" stroke-width="1.5"/>
+<rect x="38" y="62" width="114" height="84" rx="3" fill="#20332c"/>
+<path d="M50 84H110M50 102H138M50 120H92" stroke="#a9d8bd" stroke-width="5"/>
+<circle cx="46" cy="172" r="6" fill="#2f9e58"/><circle cx="68" cy="172" r="6" fill="#c9ccc5"/><circle cx="90" cy="172" r="6" fill="#c9ccc5"/>
+<rect x="38" y="262" width="50" height="42" rx="2" fill="#2b2e2a"/><rect x="102" y="262" width="50" height="42" rx="2" fill="#2b2e2a"/>
+<path d="M46 296V282H54V274H72V282H80V296ZM110 296V282H118V274H136V282H144V296Z" fill="#0f100e"/>
+<path d="M38 326H152M38 340H152M38 354H152" stroke="#a9ada5" stroke-width="3"/>
+<rect x="176" y="40" width="118" height="336" rx="5" fill="url(#body)"/><rect x="302" y="40" width="118" height="336" rx="5" fill="url(#body)"/><rect x="428" y="40" width="118" height="336" rx="5" fill="url(#body)"/>
+<path d="M178 44V372M304 44V372M430 44V372" stroke="#6b6f67" stroke-width="2"/>
+<rect x="186" y="50" width="98" height="246" rx="3" fill="#fff"/><rect x="312" y="50" width="98" height="246" rx="3" fill="#fff"/><rect x="438" y="50" width="98" height="246" rx="3" fill="#fff"/>
+<path d="M270 62V284M396 62V284M522 62V284" stroke="#2f9e58" stroke-width="9" stroke-dasharray="9 13"/>
+<path d="M190 318H284M190 346H284M316 318H410M316 346H410M442 318H536M442 346H536" stroke="#8b8f87" stroke-width="16" stroke-dasharray="13 7"/>
+<g font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="25" fill="#161715">
+<text transform="translate(232 284) rotate(-90)">Security-Check</text>
+<text transform="translate(358 284) rotate(-90)">TIA-KI-Assistent</text>
+<text transform="translate(484 284) rotate(-90)">Produktionsdaten</text>
+</g>
+<rect x="554" y="146" width="22" height="114" rx="3" fill="#4a4d48"/>
+</svg>
+</section>
+</div>
+
+<section class="grey" aria-labelledby="anlass">
+<div class="wrap grid3">
+<div>
+<h2 id="anlass">Cybersicherheit wird Teil der Maschinensicherheit</h2>
+<p>Wer neue Maschinen ausliefert, muss Steuerung, Software und Fernzugriff ab 2027 mitdenken.</p>
+</div>
+<div class="rule">
+<p class="big">20. Januar 2027</p>
+<p>Die neue EU-Maschinenverordnung gilt für Maschinen, die ab diesem Tag in Verkehr gebracht werden.</p>
+</div>
+<div class="rule">
+<p class="big">11. Dezember 2027</p>
+<p>Der Cyber Resilience Act gilt vollständig für Produkte mit digitalen Elementen.</p>
+</div>
+</div>
+</section>
+
+<section id="leistungen" class="wrap section" aria-labelledby="l-titel">
+<h2 id="l-titel">Vier Leistungen, einzeln buchbar</h2>
+<p class="intro">Alle Preise sind Endpreise, nach § 19 UStG ohne Umsatzsteuer. Den genauen Umfang legen wir vor dem Start im Angebot fest.</p>
+
+<article class="card card-wide card-main yellow">
+<div>
+<h3>SPS-Security-Check</h3>
+<p style="font-size:18px">Wir zeigen Ihnen, wo Steuerung, HMI und Fernwartung Ihrer Maschine angreifbar sind und was Sie zuerst ändern sollten.</p>
+<p class="price"><strong>2.900 €</strong><br>Festpreis für einen Maschinentyp</p>
+<div><a class="btn" href="#kontakt">Check anfragen</a></div>
+</div>
+<div>
+<h4>Das prüfen wir</h4>
+<ul style="margin-bottom:24px">
+<li>Zugriffsschutz und Passwörter in SPS und HMI</li>
+<li>Fernwartung, offene Dienste und Netzwerkaufbau</li>
+<li>Firmwarestände und bekannte Schwachstellen</li>
+<li>Backups, Versionsstände und Wiederanlauf</li>
+</ul>
+<h4>Das bekommen Sie von uns</h4>
+<p>Einen Bericht mit bewerteten Risiken, eine Maßnahmenliste nach Priorität und eine Besprechung mit Ihrem Technikteam.</p>
+</div>
+</article>
+
+<div class="pair">
+<article class="card dark">
+<h3>TIA-KI-Assistent</h3>
+<p>Wir richten einen KI-Assistenten ein, der Ihr TIA-Projekt kennt und Routinearbeit in der Programmierung übernimmt. Ihr Team prüft und gibt frei.</p>
+<ul>
+<li>Bausteine erklären und dokumentieren</li>
+<li>SCL-Code nach Ihren Regeln vorschlagen</li>
+<li>Variablen und Projektstände durchsuchen</li>
+<li>Einrichtung, Schulung und Regeln für den Einsatz</li>
+</ul>
+<p class="price"><strong>ab 4.900 €</strong><br>für ein Team und ein Projekt</p>
+</article>
+<article class="card grey">
+<h3>Produktionsdaten und KI</h3>
+<p>Auch ältere Anlagen liefern brauchbare Daten. In sechs Wochen zeigen wir Ihnen an einer Anlage, was eine Auswertung bringt.</p>
+<ul>
+<li>Daten aus der vorhandenen Steuerung auslesen</li>
+<li>Stillstände, Takt und Ausschuss sichtbar machen</li>
+<li>Auffälligkeiten mit KI erkennen, wo es sich lohnt</li>
+<li>Empfehlung für oder gegen den Ausbau</li>
+</ul>
+<p class="price"><strong>ab 7.900 €</strong><br>Pilot mit einer Anlage und einer Kennzahl</p>
+</article>
+</div>
+
+<article class="card card-wide card-outline mt">
+<div>
+<h3>Maschinenautomation und Retrofit</h3>
+<p>Wir automatisieren neue Maschinen und bringen bestehende Anlagen auf einen aktuellen Stand, von der alten Steuerung bis zur neuen Bedienoberfläche.</p>
+<p class="price"><strong>Preis nach Umfang</strong><br>Angebot nach einer Bestandsaufnahme der Anlage</p>
+</div>
+<div>
+<h4>Das übernehmen wir</h4>
+<ul>
+<li>SPS- und HMI-Programmierung im TIA Portal</li>
+<li>Umstieg von älteren Steuerungen, zum Beispiel S7-300 auf S7-1500</li>
+<li>Antriebe, Sensoren und Netzwerk einbinden</li>
+<li>Test, Inbetriebnahme und Dokumentation</li>
+<li>Vorab klären, ob der Umbau die CE-Bewertung berührt</li>
+</ul>
+</div>
+</article>
+</section>
+
+<section id="ablauf" class="grey" aria-labelledby="a-titel">
+<div class="wrap section" style="padding-top:76px;padding-bottom:76px">
+<h2 id="a-titel">So läuft ein Security-Check ab</h2>
+<ol class="steps">
+<li class="rule"><h3>Erstgespräch</h3><p>Wir sprechen 20 Minuten am Telefon. Danach ist klar, ob der Check zu Ihrer Maschine passt.</p></li>
+<li class="rule"><h3>Angebot und Freigabe</h3><p>Wir legen Umfang, Zugriffe und Vertraulichkeit schriftlich mit Ihnen fest.</p></li>
+<li class="rule"><h3>Prüfung</h3><p>Wir prüfen einen Tag vor Ort oder remote. An der laufenden Maschine verändern wir nichts.</p></li>
+<li class="rule"><h3>Bericht</h3><p>Wir besprechen Risiken und Maßnahmen mit Ihnen. Sie entscheiden, was Sie selbst umsetzen.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="region" class="wrap section region" aria-labelledby="r-titel">
+<div>
+<h2 id="r-titel">SPS-Programmierung und Retrofit im Westerwald</h2>
+</div>
+<div>
+<p>Wir sind für Maschinenbauer, Zulieferer und Fertiger zwischen Westerwald, Lahn und Rhein im Einsatz. Bestandsaufnahme, Security-Check und Inbetriebnahme machen wir bei Ihnen vor Ort. Programmierung, Auswertung und Rückfragen laufen meist remote.</p>
+<p style="margin-bottom:22px">Kurze Anfahrt heißt für Sie: schnelle Termine und kein Reisekostenaufschlag in der Region.</p>
+<ul class="towns" aria-label="Orte in unserem Einsatzgebiet">
+<li>Montabaur</li><li>Limburg</li><li>Koblenz</li><li>Westerburg</li><li>Hachenburg</li><li>Bad Marienberg</li><li>Ransbach-Baumbach</li><li>Höhr-Grenzhausen</li><li>Diez</li><li>Neuwied</li><li>Altenkirchen</li>
+</ul>
+</div>
+</section>
+
+<section class="wrap section team" style="padding-top:0" aria-labelledby="p-titel">
+<!-- Teamfoto: Datei als img/team.jpg ablegen und diese Zeile durch <img class="photo" src="/img/team.jpg" alt="Das Schaltklug-Team" width="800" height="600" loading="lazy"> ersetzen -->
+<div class="photo" aria-hidden="true"></div>
+<div>
+<h2 id="p-titel">Unser Team kommt aus der Maschinenautomatisierung</h2>
+<p>Wir verbinden Mechatronik, SPS-Programmierung und KI. Unsere Erfahrung stammt aus SPS- und HMI-Projekten im TIA Portal, und Sie sprechen bei uns direkt mit den Leuten, die Ihr Projekt umsetzen.</p>
+<ul>
+<li>SCL und FUP, WinCC Comfort und Unified</li>
+<li>Eigene KI-Anbindung an TIA Portal über Openness</li>
+<li>Wir sprechen Deutsch, Englisch und Arabisch</li>
+</ul>
+</div>
+</section>
+
+<section id="fragen" class="wrap section faq" aria-labelledby="f-titel">
+<h2 id="f-titel">Häufige Fragen</h2>
+<div>
+<details open><summary>Ersetzt der Check die CE-Bewertung?</summary><p>Nein. Der Check ist eine technische Prüfung. Er ersetzt weder die Konformitätsbewertung noch eine Rechtsberatung, liefert dafür aber technische Grundlagen.</p></details>
+<details open><summary>Verlassen unsere Programme das Haus?</summary><p>Nur mit Ihrer schriftlichen Freigabe. Vor dem Start legen wir mit Ihnen fest, welche Daten verarbeitet werden und wo.</p></details>
+<details open><summary>Schreibt die KI direkt in unsere Steuerung?</summary><p>Nein. Vorschläge landen im Projekt und werden von Ihrem Team geprüft, getestet und freigegeben. Safety-Programme sind ausgenommen.</p></details>
+<details open><summary>Kommen Sie auch zu uns in den Betrieb?</summary><p>Ja. Im Westerwald, in Limburg, Montabaur, Koblenz und Umgebung prüfen und programmieren wir vor Ort. Vieles geht auch remote.</p></details>
+</div>
+</section>
+
+<section id="kontakt" class="yellow" aria-labelledby="k-titel">
+<div class="wrap contact">
+<div>
+<h2 id="k-titel">20 Minuten, um Ihre Maschine einzuordnen</h2>
+<p style="font-size:18px;max-width:460px">Schreiben Sie uns kurz, welche Steuerung Sie einsetzen und worum es geht. Das Erstgespräch ist kostenlos.</p>
+<p style="font-weight:600"><a href="mailto:codewerk.westerwald@gmail.com">codewerk.westerwald@gmail.com</a></p>
+</div>
+<form id="kform" action="https://formspree.io/f/{{FORMSPREE_ID}}" method="post">
+<div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="firma">Firma</label><input id="firma" name="firma" type="text" autocomplete="organization" required maxlength="160"></div>
+<div class="field"><label for="mail">E-Mail</label><input id="mail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+<div class="field"><label for="thema">Thema</label><select id="thema" name="thema"><option>SPS-Security-Check</option><option>TIA-KI-Assistent</option><option>Produktionsdaten und KI</option><option>Maschinenautomation und Retrofit</option><option>Etwas anderes</option></select></div>
+<div class="field"><label for="text">Ihr Anliegen</label><textarea id="text" name="text" rows="3" maxlength="4000"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Erstgespräch anfragen</button>
+<p class="small">Wir verwenden Ihre Angaben nur zur Bearbeitung der Anfrage. Details stehen in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="dark">
+<div class="wrap foot">
+<div style="max-width:620px">
+<p class="foot-brand"><img src="/img/logo.svg" alt="" width="44" height="44">SCHALTKLUG</p>
+<p class="muted">SPS-Programmierung, Retrofit, SPS-Security und KI für Maschinenautomation im Westerwald, in Limburg, Montabaur und Koblenz.</p>
+<p class="muted" style="margin-top:8px">TIA Portal und WinCC sind Marken der Siemens AG. Es besteht keine Verbindung zu Siemens.</p>
+</div>
+<p><a href="/impressum.html">Impressum</a><br><a href="/datenschutz.html">Datenschutzerklärung</a></p>
+</div>
+</footer>
+<script>
+// Formular an Formspree senden, danach eigene Danke- bzw. Fehlerseite zeigen
+document.getElementById('kform').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var f = this, d = new FormData(f), b = f.querySelector('button');
+  d.append('_subject', 'Anfrage: ' + d.get('thema') + ' – ' + d.get('firma'));
+  b.disabled = true;
+  try {
+    var r = await fetch(f.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+    location.href = r.ok ? '/danke.html' : '/fehler.html';
+  } catch (err) { location.href = '/fehler.html'; }
+});
+</script>
+</body>
+</html>
