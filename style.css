@@ -104,3 +104,13 @@ textarea{resize:vertical}
 .legal h3{font-size:19px;margin:22px 0 6px}
 .legal p,.legal ul{margin-bottom:12px}
 .legal ul{padding-left:22px}
+
+/* Ratgeber und Regionsseiten */
+.crumbs{font-size:14px;margin-bottom:20px;color:#50534c}
+.legal .lead{font-size:19px;margin-bottom:12px}
+.legal ol{padding-left:22px;margin-bottom:12px}
+.legal .towns{padding-left:0;margin:14px 0 12px}
+.cta{margin-top:48px}
+.cta h2{margin:0;font-size:28px}
+.cta p{margin:0}
+.more{margin-top:28px;font-size:15px}
