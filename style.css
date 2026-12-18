@@ -118,4 +118,4 @@ textarea{resize:vertical}
 /* Hinweis Bußgeld */
 .risk{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}
 .risk .big{color:#f6c500;font-size:clamp(30px,3.4vw,42px);margin:0}
-.risk p:last-child{max-width:620px;font-size:18px}
+.risk>div{max-width:620px;font-size:18px;display:flex;flex-direction:column;gap:10px}
