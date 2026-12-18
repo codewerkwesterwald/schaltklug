@@ -27,6 +27,7 @@
 <meta name="theme-color" content="#f6c500">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/anim.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,14 +138,14 @@
 <rect x="22" y="40" width="146" height="336" rx="5" fill="none" stroke="#8b8f87" stroke-width="1.5"/>
 <rect x="38" y="62" width="114" height="84" rx="3" fill="#20332c"/>
 <path d="M50 84H110M50 102H138M50 120H92" stroke="#a9d8bd" stroke-width="5"/>
-<circle cx="46" cy="172" r="6" fill="#2f9e58"/><circle cx="68" cy="172" r="6" fill="#c9ccc5"/><circle cx="90" cy="172" r="6" fill="#c9ccc5"/>
+<circle class="led-run" cx="46" cy="172" r="6" fill="#2f9e58"/><circle cx="68" cy="172" r="6" fill="#c9ccc5"/><circle cx="90" cy="172" r="6" fill="#c9ccc5"/>
 <rect x="38" y="262" width="50" height="42" rx="2" fill="#2b2e2a"/><rect x="102" y="262" width="50" height="42" rx="2" fill="#2b2e2a"/>
 <path d="M46 296V282H54V274H72V282H80V296ZM110 296V282H118V274H136V282H144V296Z" fill="#0f100e"/>
 <path d="M38 326H152M38 340H152M38 354H152" stroke="#a9ada5" stroke-width="3"/>
 <rect x="176" y="40" width="118" height="336" rx="5" fill="url(#body)"/><rect x="302" y="40" width="118" height="336" rx="5" fill="url(#body)"/><rect x="428" y="40" width="118" height="336" rx="5" fill="url(#body)"/>
 <path d="M178 44V372M304 44V372M430 44V372" stroke="#6b6f67" stroke-width="2"/>
 <rect x="186" y="50" width="98" height="246" rx="3" fill="#fff"/><rect x="312" y="50" width="98" height="246" rx="3" fill="#fff"/><rect x="438" y="50" width="98" height="246" rx="3" fill="#fff"/>
-<path d="M270 62V284M396 62V284M522 62V284" stroke="#2f9e58" stroke-width="9" stroke-dasharray="9 13"/>
+<path class="io-flow" d="M270 62V284M396 62V284M522 62V284" stroke="#2f9e58" stroke-width="9" stroke-dasharray="9 13"/>
 <path d="M190 318H284M190 346H284M316 318H410M316 346H410M442 318H536M442 346H536" stroke="#8b8f87" stroke-width="16" stroke-dasharray="13 7"/>
 <g font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="25" fill="#161715">
 <text transform="translate(232 284) rotate(-90)">SPS</text>
@@ -168,6 +169,7 @@
 </div>
 <div class="rule">
 <p class="big">11. Dezember 2027</p>
+<p class="countdown" data-until="2027-12-11" hidden></p>
 <p>Ab dann gelten alle Anforderungen. Neue Maschinen dürfen nur noch mit erfüllten CRA-Pflichten in Verkehr gebracht werden.</p>
 </div>
 </div>
@@ -256,7 +258,7 @@
 
 <section class="dark" aria-labelledby="risiko">
 <div class="wrap risk">
-<p class="big" id="risiko">Bis 15 Mio. € Bußgeld</p>
+<p class="big" id="risiko">Bis <span class="count" data-to="15">15</span> Mio. € Bußgeld</p>
 <div>
 <p>oder 2,5 % des weltweiten Jahresumsatzes bei Verstößen gegen den CRA. Zusätzlich kann die Marktaufsicht Ihre Maschine vom Markt nehmen lassen.</p>
 <p><strong>Der CRA-Check kostet 2.900 € Festpreis.</strong> <a href="#kontakt" style="color:#f6c500">Jetzt Erstgespräch anfragen</a></p>

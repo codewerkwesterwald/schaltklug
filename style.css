@@ -119,3 +119,24 @@ textarea{resize:vertical}
 .risk{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}
 .risk .big{color:#f6c500;font-size:clamp(30px,3.4vw,42px);margin:0}
 .risk>div{max-width:620px;font-size:18px;display:flex;flex-direction:column;gap:10px}
+
+/* Animationen (nur wenn anim.js aktiv und keine reduzierte Bewegung gewünscht) */
+.anim .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+.btn{transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,23,21,.22)}
+.card,.towns li,details{transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,23,21,.14)}
+.towns li:hover{background:#161715;color:#fff}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:currentColor;transition:right .25s}
+.nav a:hover::after{right:0}
+.countdown{display:inline-block;margin:2px 0 10px;background:#161715;color:#f6c500;font-weight:700;padding:4px 10px;border-radius:4px}
+.led-run{animation:led 1.6s ease-in-out infinite}
+.io-flow{animation:flow 1.4s linear infinite}
+@keyframes led{50%{opacity:.35}}
+@keyframes flow{to{stroke-dashoffset:-44}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .btn:hover,.card:hover{transform:none}
+}
