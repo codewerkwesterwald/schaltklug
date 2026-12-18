@@ -69,7 +69,7 @@ h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:800}
 .team>div{display:flex;flex-direction:column;gap:18px}
 .team h2{font-size:clamp(28px,3vw,38px)}
 .team ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.photo{width:100%;aspect-ratio:4/3;background:#dfe1dc;border-radius:6px;object-fit:cover}
+.photo{width:100%;height:auto;aspect-ratio:4/3;background:#dfe1dc;border-radius:6px;object-fit:cover}
 
 /* FAQ */
 .faq{padding-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 72px}
