@@ -114,3 +114,8 @@ textarea{resize:vertical}
 .cta h2{margin:0;font-size:28px}
 .cta p{margin:0}
 .more{margin-top:28px;font-size:15px}
+
+/* Hinweis Bußgeld */
+.risk{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}
+.risk .big{color:#f6c500;font-size:clamp(30px,3.4vw,42px);margin:0}
+.risk p:last-child{max-width:620px;font-size:18px}
