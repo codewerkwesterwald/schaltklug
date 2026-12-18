@@ -270,13 +270,16 @@
 <h2 id="k-titel">20 Minuten, um Ihre Maschine einzuordnen</h2>
 <p style="font-size:18px;max-width:460px">Schreiben Sie uns kurz, welche Maschine und welche Steuerung Sie einsetzen. Das Erstgespräch ist kostenlos.</p>
 </div>
-<form id="kform" action="https://formspree.io/f/{{FORMSPREE_ID}}" method="post">
+<form id="kform" action="https://api.web3forms.com/submit" method="post">
+<input type="hidden" name="access_key" value="619b19a0-a6b8-4fd2-8fef-27b3b620bfa1">
+<input type="hidden" name="from_name" value="Schaltklug Website">
+<input type="hidden" name="redirect" value="https://schaltklug.de/danke.html">
 <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
 <div class="field"><label for="firma">Firma</label><input id="firma" name="firma" type="text" autocomplete="organization" required maxlength="160"></div>
 <div class="field"><label for="mail">E-Mail</label><input id="mail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
 <div class="field"><label for="thema">Thema</label><select id="thema" name="thema"><option>CRA-Check für eine Maschine</option><option>Meldepflicht und Schwachstellen</option><option>Allgemeine Frage zum CRA</option></select></div>
 <div class="field"><label for="text">Ihr Anliegen</label><textarea id="text" name="text" rows="3" maxlength="4000"></textarea></div>
-<div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
 <button class="btn" type="submit">Erstgespräch anfragen</button>
 <p class="small">Wir verwenden Ihre Angaben nur zur Bearbeitung der Anfrage. Details stehen in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
 </form>
@@ -296,15 +299,19 @@
 </div>
 </footer>
 <script>
-// Formular an Formspree senden, danach eigene Danke- bzw. Fehlerseite zeigen
+// Formular an Web3Forms senden, danach eigene Danke- bzw. Fehlerseite zeigen
 document.getElementById('kform').addEventListener('submit', async function (e) {
   e.preventDefault();
-  var f = this, d = new FormData(f), b = f.querySelector('button');
-  d.append('_subject', 'Anfrage: ' + d.get('thema') + ' – ' + d.get('firma'));
+  var f = this, b = f.querySelector('button');
+  var d = Object.fromEntries(new FormData(f));
+  if (d.botcheck) { location.href = '/danke.html'; return; } // Honeypot: Bots still verwerfen
+  delete d.botcheck; delete d.redirect;
+  d.subject = 'Anfrage: ' + d.thema + ' – ' + d.firma;
   b.disabled = true;
   try {
-    var r = await fetch(f.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-    location.href = r.ok ? '/danke.html' : '/fehler.html';
+    var r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+    var j = await r.json().catch(function () { return {}; });
+    location.href = (r.ok && j.success) ? '/danke.html' : '/fehler.html';
   } catch (err) { location.href = '/fehler.html'; }
 });
 </script>
