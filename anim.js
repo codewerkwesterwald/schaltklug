@@ -12,7 +12,7 @@
   document.documentElement.classList.add('anim');
 
   var ziele = document.querySelectorAll(
-    '.hero-text > *, .grid3 > *, #check > h2, #check > .intro, .card, .steps > li, .region > div, .team > *, .faq details, .contact > *, .risk > *, .legal > h2, .legal > ul, .legal > ol, .cta'
+    '.hero-text > *, .grid3 > *, #betreiber > *, #check > h2, #check > .intro, .card, .steps > li, .region > div, .team > *, .faq details, .contact > *, .risk > *, .legal > h2, .legal > ul, .legal > ol, .cta'
   );
   ziele.forEach(function (el, i) {
     el.classList.add('rv');
