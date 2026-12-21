@@ -8,6 +8,30 @@
     if (tage > 0) { el.textContent = 'Noch ' + tage.toLocaleString('de-DE') + ' Tage'; el.hidden = false; }
   });
 
+
+  // Video: spielt stumm, sobald es im Bild ist, pausiert beim Rausscrollen
+  var box = document.querySelector('.video-box');
+  if (box) {
+    var sichtbar = function () {
+      return Array.prototype.find.call(box.querySelectorAll('video'), function (v) { return v.offsetParent; });
+    };
+    var ton = box.querySelector('.ton');
+    ton.addEventListener('click', function () {
+      var v = sichtbar(); if (!v) return;
+      v.muted = !v.muted;
+      if (!v.muted) v.play();
+      ton.textContent = v.muted ? '🔇 Ton an' : '🔊 Ton aus';
+      ton.setAttribute('aria-pressed', String(!v.muted));
+    });
+    if (!still && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var v = sichtbar(); if (!v) return;
+        if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+        else v.pause();
+      }, { threshold: 0.5 }).observe(box);
+    }
+  }
+
   if (still || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('anim');
 
