@@ -140,3 +140,10 @@ textarea{resize:vertical}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .btn:hover,.card:hover{transform:none}
 }
+
+/* Video */
+.video-sec{padding-bottom:0}
+.video-sec h2{margin-bottom:28px}
+.video-box video{display:block;width:100%;height:auto;border-radius:6px;background:#161715}
+.video-box .v-hoch{display:none;max-width:420px;margin:0 auto}
+@media (max-width:760px){.video-box .v-quer{display:none}.video-box .v-hoch{display:block}}
